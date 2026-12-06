@@ -71,7 +71,8 @@ def list_repos() -> list[dict]:
         if r["fork"] and name not in CFG.get("include_forks", []):
             continue
         out.append(r)
-    return sorted(out, key=lambda r: r["name"].lower())
+    prio = CFG.get("priority", [])
+    return sorted(out, key=lambda r: (r["name"] not in prio, r["name"].lower()))
 
 
 def github_state(repo: dict) -> dict:
@@ -82,8 +83,18 @@ def github_state(repo: dict) -> dict:
         if e.code not in (404, 409):  # 409 = empty repository
             raise
         commit = None
+    if name in CFG.get("latest_release_only", []):
+        # Big apps released daily: keep only the current "Latest" release on Hugging Face.
+        try:
+            gh_releases = [gh(f"/repos/{GH_OWNER}/{name}/releases/latest")]
+        except urllib.error.HTTPError as e:
+            if e.code != 404:
+                raise
+            gh_releases = []
+    else:
+        gh_releases = gh(f"/repos/{GH_OWNER}/{name}/releases?per_page=100")
     releases = []
-    for rel in gh(f"/repos/{GH_OWNER}/{name}/releases?per_page=100"):
+    for rel in gh_releases:
         if rel["draft"]:
             continue
         releases.append({
@@ -95,13 +106,13 @@ def github_state(repo: dict) -> dict:
         })
     releases.sort(key=lambda r: r["tag"])
     return {"github": f"https://github.com/{GH_OWNER}/{name}", "branch": branch,
-            "commit": commit, "releases": releases}
+            "commit": commit, "card": card_metadata(name), "releases": releases}
 
 
 def comparable(state: dict | None) -> dict | None:
     if not state:
         return None
-    return {"commit": state.get("commit"),
+    return {"commit": state.get("commit"), "card": state.get("card"),
             "releases": [{"tag": r["tag"], "assets": [(a["name"], a["size"], a["updated_at"])
                                                       for a in r["assets"]]}
                          for r in state.get("releases", [])]}
@@ -110,6 +121,13 @@ def comparable(state: dict | None) -> dict | None:
 # ------------------------------------------------------------ Hugging Face
 def hf_type(name: str) -> str:
     return CFG.get("types", {}).get(name, CFG.get("default_type", "dataset"))
+
+
+def card_metadata(name: str) -> dict:
+    """YAML metadata for the HF repo card: defaults from config, overridden per repo."""
+    card = dict(CFG.get("card_defaults", {}).get(hf_type(name), {}))
+    card.update(CFG.get("cards", {}).get(name, {}))
+    return card
 
 
 def hf_url(repo_id: str, rtype: str) -> str:
@@ -138,20 +156,22 @@ def add_front_matter(readme: pathlib.Path, fields: dict) -> None:
     text = readme.read_text(encoding="utf-8") if readme.exists() else f"# {readme.parent.name}\n"
     if text.startswith("---\n"):
         return
-    yaml = "".join(f"{k}: {v}\n" for k, v in fields.items())
+    # JSON values are valid YAML, which keeps lists and non-ASCII text safe.
+    yaml = "".join(f"{k}: {json.dumps(v, ensure_ascii=False)}\n" for k, v in fields.items())
     readme.write_text(f"---\n{yaml}---\n\n{text}", encoding="utf-8")
 
 
 def prepare(work: pathlib.Path, name: str, rtype: str) -> None:
+    card = card_metadata(name)
     if rtype == "space":
         add_front_matter(work / "README.md", {
             "title": name, "emoji": "🕌", "colorFrom": "green", "colorTo": "blue",
-            "sdk": "static", "pinned": "false"})
+            "sdk": "static", "pinned": False, **card})
         if not (work / "index.html").exists():
             html = (ROOT / "space_index.html").read_text(encoding="utf-8")
             (work / "index.html").write_text(html.replace("__TITLE__", name), encoding="utf-8")
     else:
-        add_front_matter(work / "README.md", {"pretty_name": name})
+        add_front_matter(work / "README.md", {"pretty_name": name, **card})
 
 
 def sync_repo(repo: dict) -> str:
@@ -191,6 +211,10 @@ def sync_repo(repo: dict) -> str:
             delete_patterns=["*"],  # true mirror; HF keeps its own .gitattributes
             commit_message=f"Sync from GitHub {sha} (releases: {tags})",
         )
+    if name in CFG.get("squash_history", []):
+        # Drop old commits so outdated release binaries stop taking storage.
+        api.super_squash_history(repo_id, repo_type=rtype,
+                                 commit_message=f"Sync from GitHub {sha} (releases: {tags})")
     return f"synced → {hf_url(repo_id, rtype)}"
 
 
