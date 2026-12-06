@@ -1,0 +1,12 @@
+{
+  "github_owner": "SakinaDevGroup",
+  "hf_owner": "SakinaDevGroup",
+  "default_type": "dataset",
+  "types": {
+    "sakina-showcase": "space",
+    "sakina-quran-showcase": "space"
+  },
+  "exclude": ["SakinaDevGroup", "SakinaQuranDesktop", "hf-sync"],
+  "include_forks": [],
+  "max_asset_mb": 5000
+}

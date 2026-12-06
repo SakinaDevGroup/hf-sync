@@ -1,0 +1,55 @@
+name: Sync GitHub → Hugging Face
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"        # every 15 minutes
+  workflow_dispatch:
+    inputs:
+      repo:
+        description: "Sync only this repository (empty = all)"
+        required: false
+        default: ""
+      force:
+        description: "Upload even if nothing changed"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  actions: write                  # used by the keep-alive step
+
+concurrency:
+  group: hf-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Sync
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+          ONLY_REPO: ${{ inputs.repo }}
+          FORCE: ${{ inputs.force }}
+          HF_HUB_DISABLE_PROGRESS_BARS: "1"
+        run: python sync.py
+
+      # GitHub pauses scheduled workflows after 60 days without commits; this keeps it running.
+      - name: Keep schedule alive
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/sync.yml/enable"

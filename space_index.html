@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@5/github-markdown.min.css">
+<style>
+  body { margin: 0; background: #fff; }
+  .markdown-body { max-width: 980px; margin: 0 auto; padding: 32px 20px; }
+  .markdown-body img { max-width: 100%; }
+  @media (prefers-color-scheme: dark) { body { background: #0d1117; } }
+</style>
+</head>
+<body>
+<article id="content" class="markdown-body">…</article>
+<script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+<script>
+// Renders the repository README (and README.xx.md language variants) like GitHub does.
+const isLocal = (u) => u && !/^([a-z]+:|\/\/|#|data:)/i.test(u);
+
+async function loadImage(img) {
+  // Large files on HF are served through a CDN redirect; load them as blobs so they always show.
+  try {
+    const res = await fetch(img.getAttribute('src'));
+    if (res.ok) img.src = URL.createObjectURL(await res.blob());
+  } catch (e) { /* keep the original src */ }
+}
+
+async function show(file) {
+  const res = await fetch(file);
+  let md = res.ok ? await res.text() : '# Not found';
+  md = md.replace(/^---\n[\s\S]*?\n---\n/, '');          // drop the Space YAML header
+  const el = document.getElementById('content');
+  el.innerHTML = marked.parse(md);
+  el.querySelectorAll('img').forEach((img) => { if (isLocal(img.getAttribute('src'))) loadImage(img); });
+  el.querySelectorAll('a[href]').forEach((a) => {
+    const href = a.getAttribute('href');
+    if (isLocal(href) && /\.md$/i.test(href)) {
+      a.onclick = (e) => { e.preventDefault(); location.hash = href; };
+    } else if (!href.startsWith('#')) {
+      a.target = '_blank'; a.rel = 'noopener';
+    }
+  });
+  window.scrollTo(0, 0);
+}
+
+const route = () => show(decodeURIComponent(location.hash.slice(1)) || 'README.md');
+window.addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>
