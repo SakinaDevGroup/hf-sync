@@ -6,69 +6,204 @@
     "sakina-showcase": "space",
     "sakina-quran-showcase": "space"
   },
-  "exclude": ["SakinaDevGroup", "hf-sync"],
+  "exclude": [
+    "SakinaDevGroup",
+    "hf-sync"
+  ],
   "include_forks": [],
-  "priority": ["SakinaQuranDesktop"],
-  "latest_release_only": ["SakinaQuranDesktop"],
-  "squash_history": ["SakinaQuranDesktop"],
+  "priority": [
+    "SakinaQuranDesktop"
+  ],
+  "latest_release_only": [
+    "SakinaQuranDesktop"
+  ],
+  "squash_history": [
+    "SakinaQuranDesktop"
+  ],
   "max_asset_mb": 5000,
-
   "card_defaults": {
-    "dataset": { "tags": ["quran", "islam", "tajik"] },
-    "space": { "tags": ["quran", "islam", "tajik"] }
+    "dataset": {
+      "tags": [
+        "quran",
+        "islam",
+        "tajik"
+      ]
+    },
+    "space": {
+      "tags": [
+        "quran",
+        "islam",
+        "tajik"
+      ]
+    }
   },
   "cards": {
     "SakinaQuranDesktop": {
-      "language": ["tg", "ru", "en", "ar"],
-      "tags": ["quran", "islam", "tajik", "desktop-app", "windows", "macos", "tajweed", "hifz"],
+      "language": [
+        "tg",
+        "ru",
+        "en",
+        "ar"
+      ],
+      "tags": [
+        "quran",
+        "islam",
+        "tajik",
+        "desktop-app",
+        "windows",
+        "macos",
+        "tajweed",
+        "hifz"
+      ],
       "viewer": false
     },
     "quran-data": {
-      "language": ["ar", "tg", "ru", "fa"],
-      "tags": ["quran", "islam", "tajik", "tafsir", "translation", "word-by-word", "transliteration"],
+      "language": [
+        "ar",
+        "tg",
+        "ru",
+        "fa"
+      ],
+      "tags": [
+        "quran",
+        "islam",
+        "tajik",
+        "tafsir",
+        "translation",
+        "word-by-word",
+        "transliteration"
+      ],
       "viewer": false
     },
     "quran-tajik-translate-json": {
-      "language": ["ar", "tg"],
-      "tags": ["quran", "islam", "tajik", "translation", "json"],
+      "language": [
+        "ar",
+        "tg"
+      ],
+      "tags": [
+        "quran",
+        "islam",
+        "tajik",
+        "translation",
+        "json"
+      ],
       "viewer": false
     },
     "dua-azkar-translation-transliteration": {
-      "language": ["ru", "en", "ar"],
-      "tags": ["dua", "azkar", "adhkar", "dhikr", "dua-with-translation", "transliteration", "transcription", "ruqyah", "asma-ul-husna", "names-of-allah", "islam", "quran", "arabic", "russian", "english", "json"],
+      "language": [
+        "ru",
+        "en",
+        "tg",
+        "ar"
+      ],
+      "tags": [
+        "dua",
+        "azkar",
+        "adhkar",
+        "dhikr",
+        "dua-with-translation",
+        "transliteration",
+        "transcription",
+        "ruqyah",
+        "asma-ul-husna",
+        "names-of-allah",
+        "islam",
+        "quran",
+        "arabic",
+        "russian",
+        "english",
+        "tajik",
+        "json"
+      ],
       "viewer": false
     },
     "sahih-al-bukhari-tajik-json": {
-      "language": ["tg", "ar"],
-      "tags": ["hadith", "sahih-al-bukhari", "islam", "tajik", "json"],
+      "language": [
+        "tg",
+        "ar"
+      ],
+      "tags": [
+        "hadith",
+        "sahih-al-bukhari",
+        "islam",
+        "tajik",
+        "json"
+      ],
       "viewer": false
     },
     "quran-word-by-word-farsi": {
-      "language": ["ar", "fa"],
-      "tags": ["quran", "islam", "farsi", "word-by-word"],
+      "language": [
+        "ar",
+        "fa"
+      ],
+      "tags": [
+        "quran",
+        "islam",
+        "farsi",
+        "word-by-word"
+      ],
       "viewer": false
     },
     "quran-word-by-word-russian": {
-      "language": ["ar", "ru"],
-      "tags": ["quran", "islam", "russian", "word-by-word"],
+      "language": [
+        "ar",
+        "ru"
+      ],
+      "tags": [
+        "quran",
+        "islam",
+        "russian",
+        "word-by-word"
+      ],
       "viewer": false
     },
     "al_quran_madani": {
-      "language": ["ar"],
-      "tags": ["quran", "mushaf", "madani", "fonts", "qcf"],
+      "language": [
+        "ar"
+      ],
+      "tags": [
+        "quran",
+        "mushaf",
+        "madani",
+        "fonts",
+        "qcf"
+      ],
       "viewer": false
     },
     "mushaf-tajweed-cdn": {
-      "language": ["ar"],
-      "tags": ["quran", "mushaf", "tajweed", "images", "kfgqpc"]
+      "language": [
+        "ar"
+      ],
+      "tags": [
+        "quran",
+        "mushaf",
+        "tajweed",
+        "images",
+        "kfgqpc"
+      ]
     },
     "mushaf-madani-cdn": {
-      "language": ["ar"],
-      "tags": ["quran", "mushaf", "madani", "images", "kfgqpc"]
+      "language": [
+        "ar"
+      ],
+      "tags": [
+        "quran",
+        "mushaf",
+        "madani",
+        "images",
+        "kfgqpc"
+      ]
     },
     "tajweed-quran-images": {
-      "language": ["ar"],
-      "tags": ["quran", "mushaf", "tajweed", "images"]
+      "language": [
+        "ar"
+      ],
+      "tags": [
+        "quran",
+        "mushaf",
+        "tajweed",
+        "images"
+      ]
     },
     "sakina-showcase": {
       "short_description": "Sakina: Quran, azkar, prayer times, Hajj — in Tajik"
