@@ -33,6 +33,11 @@
       "tags": ["quran", "islam", "tajik", "translation", "json"],
       "viewer": false
     },
+    "sakina-azkar-translations": {
+      "language": ["ru", "en", "ar"],
+      "tags": ["islam", "azkar", "adhkar", "dua", "dhikr", "names-of-allah", "ruqyah", "translation", "json"],
+      "viewer": false
+    },
     "sahih-al-bukhari-tajik-json": {
       "language": ["tg", "ar"],
       "tags": ["hadith", "sahih-al-bukhari", "islam", "tajik", "json"],
