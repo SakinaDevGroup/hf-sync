@@ -253,7 +253,24 @@
         "sqlite"
       ],
       "pretty_name": "Quran Word by Word — Tajik (Cyrillic)",
-      "viewer": false
+      "viewer": true,
+      "configs": [
+        {
+          "config_name": "default",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/quran-word-by-word-tajik.csv"
+            }
+          ]
+        }
+      ],
+      "task_categories": [
+        "translation"
+      ],
+      "size_categories": [
+        "10K<n<100K"
+      ]
     }
   }
 }
