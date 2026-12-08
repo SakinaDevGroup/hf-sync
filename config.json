@@ -131,6 +131,26 @@
       ],
       "viewer": false
     },
+    "sahih-al-bukhari-english-json": {
+      "language": [
+        "en"
+      ],
+      "tags": [
+        "hadith",
+        "bukhari",
+        "sahih-bukhari",
+        "sahih-al-bukhari",
+        "hadith-dataset",
+        "muhsin-khan",
+        "sunnah",
+        "islam",
+        "english",
+        "json"
+      ],
+      "license": "mit",
+      "pretty_name": "Sahih al-Bukhari in English (Muhsin Khan)",
+      "viewer": false
+    },
     "quran-word-by-word-farsi": {
       "language": [
         "ar",
