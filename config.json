@@ -230,6 +230,30 @@
     },
     "sakina-quran-showcase": {
       "short_description": "Sakina Quran: Tajik translation, tafsir, 40+ reciters"
+    },
+    "quran-word-by-word-tajik": {
+      "language": [
+        "tg",
+        "ar"
+      ],
+      "tags": [
+        "quran",
+        "quran-dataset",
+        "word-by-word",
+        "quran-word-by-word",
+        "tajik",
+        "tajik-language",
+        "cyrillic",
+        "persian",
+        "quran-translation",
+        "islam",
+        "arabic",
+        "json",
+        "csv",
+        "sqlite"
+      ],
+      "pretty_name": "Quran Word by Word — Tajik (Cyrillic)",
+      "viewer": false
     }
   }
 }
